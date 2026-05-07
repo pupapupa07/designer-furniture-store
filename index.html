@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DESIGNER — Магазин дизайнерской мебели</title>
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/700.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/600.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/700.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header" id="header">
+<div class="header-inner">
+<a href="#catalog" class="logo">
+<img src="LOGO.png" alt="DESIGNER" style="height: 65px;">
+<span class="logo-text">DESIGNER</span>
+</a>
+<nav class="nav" id="mainNav">
+<a href="#catalog">Каталог</a>
+<a href="#orders">Мои заказы</a>
+<a href="#reviews">Отзывы</a>
+<a href="#info">Информация</a>
+<a href="#contacts">Контакты</a>
+</nav>
+<div class="header-actions">
+<button class="search-toggle" onclick="toggleSearch()">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+</button>
+<button class="nav-link-btn" onclick="navigateTo('favorites')" id="favNavBtn">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+    <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+Избранное
+</button>
+<button class="nav-link-btn cart-link" onclick="navigateTo('cart')" id="cartNavBtn">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+    <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+Корзина
+<span class="cart-count-badge" id="cartCountBadge">0</span>
+</button>
+<div id="authArea"></div>
+<button class="menu-toggle" onclick="toggleMobileNav()">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+    <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+</div>
+</div>
+</header>
+<div class="auth-overlay" id="authOverlay" onclick="closeAuthOutside(event)">
+<div class="auth-modal">
+<div class="auth-modal-header">
+<h2 id="authTitle">Вход</h2>
+<button class="auth-close" onclick="toggleAuth()">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+</button>
+</div>
+<div class="auth-tabs">
+<button class="auth-tab active" id="loginTab" onclick="switchAuthTab('login')">Вход</button>
+<button class="auth-tab" id="registerTab" onclick="switchAuthTab('register')">Регистрация</button>
+</div>
+<div class="auth-error" id="authError"></div>
+<form class="auth-form active" id="loginForm" onsubmit="handleLogin(event)">
+<div class="form-group">
+<label class="form-label">Email *</label>
+<input type="email" class="form-input" id="loginEmail" placeholder="your@email.com" required>
+</div>
+<div class="form-group">
+<label class="form-label">Пароль *</label>
+<input type="password" class="form-input" id="loginPassword" placeholder="Ваш пароль" required>
+</div>
+<button type="submit" class="auth-submit">Войти</button>
+</form>
+<form class="auth-form" id="registerForm" onsubmit="handleRegister(event)">
+<div class="form-row">
+<div class="form-group">
+<label class="form-label">Имя *</label>
+<input type="text" class="form-input" id="regName" placeholder="Ваше имя" required>
+</div>
+<div class="form-group">
+<label class="form-label">Фамилия *</label>
+<input type="text" class="form-input" id="regSurname" placeholder="Ваша фамилия" required>
+</div>
+</div>
+<div class="form-group">
+<label class="form-label">Email *</label>
+<input type="email" class="form-input" id="regEmail" placeholder="your@email.com" required>
+</div>
+<div class="form-group">
+<label class="form-label">Пароль *</label>
+<input type="password" class="form-input" id="regPassword" placeholder="Минимум 6 символов" required minlength="6">
+</div>
+<div class="form-group">
+<label class="form-label">Подтверждение пароля *</label>
+<input type="password" class="form-input" id="regPasswordConfirm" placeholder="Повторите пароль" required>
+</div>
+<button type="submit" class="auth-submit">Зарегистрироваться</button>
+</form>
+</div>
+</div>
+<div class="mobile-nav" id="mobileNav">
+<button class="mobile-nav-close" onclick="toggleMobileNav()">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+</button>
+<a href="#catalog" onclick="navigateTo('home'); toggleMobileNav();">Каталог</a>
+<a href="#orders" onclick="navigateTo('orders'); toggleMobileNav();">Мои заказы</a>
+<a href="#reviews" onclick="navigateTo('reviews'); toggleMobileNav();">Отзывы</a>
+<a href="#info" onclick="navigateTo('info'); toggleMobileNav();">Информация</a>
+<a href="#favorites" onclick="navigateTo('favorites'); toggleMobileNav();">Избранное</a>
+<a href="#cart" onclick="navigateTo('cart'); toggleMobileNav();">Корзина</a>
+<a href="#contacts" onclick="navigateTo('contacts'); toggleMobileNav();">Контакты</a>
+<div id="mobileAuthArea" style="margin-top:16px;"></div>
+</div>
+<div class="search-overlay" id="searchOverlay" onclick="closeSearchOutside(event)">
+<div class="search-box">
+<div class="search-input-wrap">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+<input type="text" class="search-input" id="searchInput" placeholder="Поиск мебели..." oninput="handleSearch(this.value)">
+<button class="search-close" onclick="toggleSearch()">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+</button>
+</div>
+<div class="search-results" id="searchResults"></div>
+</div>
+</div>
+
+
+<div class="page active" id="page-home">
+<section class="hero">
+<div class="hero-bg">
+<img src="баннер.jpg" alt="Designer Furniture">
+</div>
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<h1>Чувство вкуса в каждом доме</h1>
+<p>Эксклюзивная дизайнерская мебель от бренда DESIGNER. Создаём уют и комфорт для вашего дома.</p>
+<div class="hero-buttons">
+<a href="#catalog" class="btn btn-primary">
+Смотреть каталог
+</a>
+<a href="#contacts" class="btn btn-outline">Связаться с нами</a>
+</div>
+</div>
+</section>
+
+
+<section class="features-bar">
+<div class="features-inner">
+<div class="feature-item">
+<div class="feature-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><path d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/><path d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg>
+</div>
+<div class="feature-text">
+<h4>Бесплатная доставка</h4>
+<p>При заказе от 50 000 ₽</p>
+</div>
+</div>
+<div class="feature-item">
+<div class="feature-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/><path d="M3 12h1m18 0h1M12 3v1m0 18v1"/></svg>
+</div>
+<div class="feature-text">
+<h4>Рассрочка 0%</h4>
+<p>До 12 месяцев без переплат</p>
+</div>
+</div>
+<div class="feature-item">
+<div class="feature-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+</div>
+<div class="feature-text">
+<h4>Примерка на дому</h4>
+<p>Привезем и поможем выбрать</p>
+</div>
+</div>
+<div class="feature-item">
+<div class="feature-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+</div>
+<div class="feature-text">
+<h4>Гарантия качества</h4>
+<p>5 лет на всю мебель</p>
+</div>
+</div>
+</div>
+</section>
+
+
+<section class="categories" id="categories">
+<div class="section-header">
+<div class="section-tag">Категории</div>
+<h2 class="section-title">Найдите идеальный стиль</h2>
+<p class="section-subtitle">Широкий ассортимент мебели для любого помещения</p>
+</div>
+<div class="categories-grid">
+<div class="category-card" onclick="filterByCategory('sofas')">
+<img src="диван/диван8.png" alt="Диваны">
+<div class="category-card-overlay"><h3>Диваны</h3><p>8 моделей</p></div>
+</div>
+<div class="category-card" onclick="filterByCategory('wardrobes')">
+<img src="шкаф/шкаф2.png" alt="Шкафы">
+<div class="category-card-overlay"><h3>Шкафы</h3><p>4 модели</p></div>
+</div>
+<div class="category-card" onclick="filterByCategory('chairs')">
+<img src="кресло/кресло6.png" alt="Кресла">
+<div class="category-card-overlay"><h3>Кресла</h3><p>6 моделей</p></div>
+</div>
+<div class="category-card" onclick="filterByCategory('beds')">
+<img src="кровать/кровать2.png" alt="Кровати">
+<div class="category-card-overlay"><h3>Кровати</h3><p>5 моделей</p></div>
+</div>
+</div>
+</section>
+
+
+<section class="products-section" id="catalog">
+<div class="section-header">
+<div class="section-tag">Каталог</div>
+<h2 class="section-title">Наша коллекция</h2>
+<p class="section-subtitle">Каждый предмет — результат тщательной работы лучших дизайнеров</p>
+</div>
+<div class="products-toolbar">
+<div class="filter-tabs" id="filterTabs">
+<button class="filter-tab active" onclick="filterByCategory('all')">Все</button>
+<button class="filter-tab" onclick="filterByCategory('sofas')">Диваны</button>
+<button class="filter-tab" onclick="filterByCategory('tables')">Столы</button>
+<button class="filter-tab" onclick="filterByCategory('chairs')">Кресла</button>
+<button class="filter-tab" onclick="filterByCategory('beds')">Кровати</button>
+<button class="filter-tab" onclick="filterByCategory('shelving')">Стеллажи</button>
+<button class="filter-tab" onclick="filterByCategory('lighting')">Свет</button>
+<button class="filter-tab" onclick="filterByCategory('dining-chairs')">Стулья</button>
+<button class="filter-tab" onclick="filterByCategory('wardrobes')">Шкафы</button>
+</div>
+<div class="toolbar-right">
+<select class="sort-select" id="sortSelect" onchange="sortProducts(this.value)">
+<option value="default">По умолчанию</option>
+<option value="price-asc">Цена: по возрастанию</option>
+<option value="price-desc">Цена: по убыванию</option>
+<option value="name">По названию</option>
+<option value="rating">По рейтингу</option>
+</select>
+</div>
+</div>
+
+<div class="products-counter" id="productsCounter"></div>
+<div class="filter-panel">
+<aside class="filter-sidebar" id="filterSidebar">
+<div class="filter-group">
+<div class="filter-group-title">Цена</div>
+<div class="price-range-wrap">
+<div class="price-range">
+<input type="number" class="price-input" id="priceMin" placeholder="От 0" min="0">
+<span class="price-divider">—</span>
+<input type="number" class="price-input" id="priceMax" placeholder="До" min="0">
+</div>
+</div>
+</div>
+<div class="filter-group">
+<div class="filter-group-title">Материал</div>
+<div class="filter-options">
+<div class="filter-option" onclick="toggleFilter(this, 'material', 'wood')">
+<div class="filter-checkbox"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+<span>Дерево</span>
+</div>
+<div class="filter-option" onclick="toggleFilter(this, 'material', 'leather')">
+<div class="filter-checkbox"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+<span>Кожа</span>
+</div>
+<div class="filter-option" onclick="toggleFilter(this, 'material', 'fabric')">
+<div class="filter-checkbox"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+<span>Ткань</span>
+</div>
+</div>
+</div>
+
+
+<div class="filter-group">
+<div class="filter-group-title">Стиль</div>
+<div class="filter-options">
+<div class="filter-option" onclick="toggleFilter(this, 'style', 'modern')">
+<div class="filter-checkbox"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+<span>Модерн</span>
+</div>
+<div class="filter-option" onclick="toggleFilter(this, 'style', 'classic')">
+<div class="filter-checkbox"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+<span>Классика</span>
+</div>
+<div class="filter-option" onclick="toggleFilter(this, 'style', 'minimalism')">
+<div class="filter-checkbox"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+<span>Минимализм</span>
+</div>
+<!-- НОВЫЕ СТИЛИ: СОВРЕМЕННЫЙ И БОХО -->
+<div class="filter-option" onclick="toggleFilter(this, 'style', 'contemporary')">
+<div class="filter-checkbox"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+<span>Современный</span>
+</div>
+<div class="filter-option" onclick="toggleFilter(this, 'style', 'boho')">
+<div class="filter-checkbox"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+<span>Бохо</span>
+</div>
+</div>
+</div>
+<button class="filter-apply" onclick="applyFilters()">Применить фильтры</button>
+<button class="filter-reset" onclick="resetFilters()">Сбросить</button>
+</aside>
+<div class="products-grid" id="productsGrid"></div>
+</div>
+</section>
+</div>
+
+
+<div class="page" id="page-info">
+<div class="info-page">
+<div class="info-page-inner">
+<div class="page-header">
+<div class="breadcrumb"><a href="#catalog">Главная</a><span>/</span><span class="current">Информация</span></div>
+<h1>Информация</h1>
+<p>Вся важная информация о нашем магазине и условиях работы</p>
+</div>
+<div class="info-section"  id="about-company">
+<h2>О компании</h2>
+<p><strong>DESIGNER</strong> — это магазин дизайнерской мебели премиум-класса, работающий с 2026 года. Мы специализируемся на подборе и продаже эксклюзивной мебели.</p>
+<h3>Наши преимущества:</h3>
+<ul>
+  <li>Тщательно отобранная коллекция из 34 эксклюзивных моделей</li>
+  <li>Только оригинальная продукция с сертификатами качества</li>
+  <li>Индивидуальный подход к каждому клиенту</li>
+  <li>Бесплатная консультация профессионального дизайнера</li>
+  <li>Персональный подбор мебели под ваш интерьер</li>
+  <li>Свежие тренды 2026 года — мы открылись в этом году</li>
+</ul>
+<p>Наша миссия — помогать создавать уникальные интерьеры, которые отражают индивидуальность и вкус наших клиентов. Мы тщательно отбираем каждую модель, чтобы гарантировать безупречное качество и стиль.</p>
+</div>
+<div class="info-section"  id="delivery-payment">
+<h2>Доставка и оплата</h2>
+<h3>Доставка:</h3>
+<ul>
+<li><strong>Бесплатная доставка:</strong> при заказе от 5000 ₽ по Хабаровску</li>
+    <li><strong>Доставка по России:</strong> транспортными компаниями (стоимость рассчитывается индивидуально)</li>
+    <li><strong>Срок доставки по Хабаровску:</strong> 1-2 дня</li>
+    <li><strong>Срок доставки по России:</strong> 3-14 дней в зависимости от региона</li>
+    <li><strong>Подъём на этаж:</strong> бесплатно при заказе мебели</li>
+    <li><strong>Сборка мебели:</strong> бесплатная при заказе от 30 000 ₽</li>
+    <li><strong>Доставка в удобное время:</strong> в том числе в выходные дни</li>
+</ul>
+<h3>Оплата:</h3>
+<ul>
+<li>Наличными курьеру при получении</li>
+  <li>Банковской картой (Visa, Mastercard, МИР)</li>
+  <li>Через Систему быстрых платежей (СБП)</li>
+  <li>Безналичный расчёт для юридических лиц</li>
+  <li><strong>Рассрочка 0%</strong> на срок до 12 месяцев (при заказе от 30 000 ₽)</li>
+</ul>
+</div>
+<div class="info-section"  id="return-exchange">
+<h2>Возврат и обмен</h2>
+<h3>Возврат товара надлежащего качества:</h3>
+<ul>
+ <li>Вы можете вернуть товар в течение <strong>14 дней</strong> с момента покупки</li>
+  <li>Товар должен сохранить товарный вид, фабричную упаковку и ярлыки</li>
+  <li>Мебель не должна быть в сборке или использована</li>
+  <li>При возврате необходимо иметь паспорт и чек (или выписку из банка)</li>
+  <li>Возврат денежных средств осуществляется в течение 10 рабочих дней</li>
+  <li>Расходы на доставку возвращаемого товара оплачивает покупатель</li>
+</ul>
+<h3>Возврат товара ненадлежащего качества:</h3>
+<ul>
+  <li>При обнаружении производственного брака вы можете вернуть или обменять товар в течение <strong>14 дней</strong></li>
+  <li>Мы проводим экспертизу за свой счёт в течение 7 дней</li>
+  <li>При подтверждении брака – полный возврат стоимости или замена товара</li>
+  <li>Все транспортные расходы берём на себя</li>
+</ul>
+
+<h3>Обмен товара:</h3>
+<ul>
+  <li>Возможен обмен на аналогичный товар другой модели или цвета</li>
+  <li>При разнице в стоимости производится доплата или возврат разницы</li>
+  <li>Обмен производится в нашем шоуруме или с выездом курьера</li>
+</ul>
+</div>
+
+<div class="info-section" id="warranty">
+<h2>Гарантия</h2>
+<h3>Гарантийные обязательства:</h3>
+<ul>
+  <li><strong>Гарантия 1 год</strong> на всю мебель из нашего каталога</li>
+  <li>Гарантия распространяется на производственные дефекты и брак материалов</li>
+  <li>Гарантийный срок исчисляется с момента доставки товара</li>
+</ul>
+
+<h3>Что покрывает гарантия:</h3>
+<ul>
+  <li>Дефекты каркаса (трещины, деформация)</li>
+  <li>Неисправности механизмов трансформации</li>
+  <li>Дефекты обивочных материалов (разрывы швов, расхождение)</li>
+  <li>Проблемы с фурнитурой и крепёжными элементами</li>
+</ul>
+
+<h3>Что не покрывает гарантия:</h3>
+<ul>
+  <li>Механические повреждения, полученные в процессе эксплуатации</li>
+  <li>Повреждения вследствие неправильного ухода</li>
+  <li>Естественный износ материалов</li>
+  <li>Изменение цвета ткани под воздействием прямых солнечных лучей</li>
+  <li>Повреждения от когтей животных</li>
+</ul>
+
+<h3>Гарантийное обслуживание:</h3>
+<ul>
+  <li>Бесплатный выезд мастера для диагностики</li>
+  <li>Ремонт или замена дефектных деталей</li>
+  <li>Срок ремонта: до 14 рабочих дней</li>
+  <li>На время ремонта предоставляется подменный товар (по согласованию)</li>
+</ul>
+
+<p><strong>Для получения гарантийного обслуживания:</strong> свяжитесь с нами для уточнения деталей.</p>
+</div>
+</div>
+</div>
+</div>
+
+
+<div class="page" id="page-favorites">
+<div class="favorites-page">
+<div class="favorites-page-inner">
+<div class="page-header">
+<div class="breadcrumb"><a href="#catalog">Главная</a><span>/</span><span class="current">Избранное</span></div>
+<h1>Избранное</h1>
+<p id="favPageSubtitle">Товары, которые вам понравились</p>
+</div>
+<div id="favPageContent"></div>
+</div>
+</div>
+</div>
+<!-- CART PAGE -->
+<div class="page" id="page-cart">
+<div class="cart-page">
+<div class="cart-page-inner">
+<div class="page-header">
+<div class="breadcrumb"><a href="#catalog">Главная</a><span>/</span><span class="current">Корзина</span></div>
+<h1>Корзина</h1>
+<p id="cartPageSubtitle">Проверьте ваш заказ перед оформлением</p>
+</div>
+<div id="cartPageContent"></div>
+</div>
+</div>
+</div>
+<!-- CHECKOUT PAGE -->
+<div class="page" id="page-checkout">
+<div class="checkout-page">
+<div class="checkout-page-inner">
+<div class="page-header">
+<div class="breadcrumb"><a href="#catalog">Главная</a><span>/</span><a href="#cart">Корзина</a><span>/</span><span class="current">Оформление заказа</span></div>
+<h1>Оформление заказа</h1>
+</div>
+<div class="checkout-steps-bar" id="checkoutStepsBar">
+<div class="checkout-step-bar active"></div>
+<div class="checkout-step-bar"></div>
+<div class="checkout-step-bar"></div>
+</div>
+<div class="checkout-step-label" id="checkoutStepLabels">
+<span class="active">1. Контакты</span>
+<span>2. Доставка</span>
+<span>3. Оплата</span>
+</div>
+<div id="checkoutContent"></div>
+</div>
+</div>
+</div>
+<!-- SUCCESS PAGE -->
+<div class="page" id="page-success">
+<div class="success-page">
+<div class="success-container">
+<div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+<h2>Заказ оформлен!</h2>
+<p>Спасибо за ваш заказ. Мы свяжемся с вами для подтверждения.</p>
+<div class="order-number" id="orderNumber">Заказ #MB-00000</div>
+<p style="font-size:13px; color: var(--text-secondary);">Уведомление отправлено на вашу почту</p>
+<button class="btn btn-primary btn-lg" onclick="navigateTo('home')">Продолжить покупки</button>
+</div>
+</div>
+</div>
+<!-- ORDERS PAGE -->
+<div class="page" id="page-orders">
+<div class="orders-page">
+<div class="orders-page-inner">
+<div class="page-header">
+<div class="breadcrumb"><a href="#catalog">Главная</a><span>/</span><span class="current">Мои заказы</span></div>
+<h1>Мои заказы</h1>
+<p id="ordersPageSubtitle">История ваших заказов</p>
+</div>
+<div id="ordersPageContent"></div>
+</div>
+</div>
+</div>
+<!-- REVIEWS PAGE -->
+<div class="page" id="page-reviews">
+<div class="reviews-page">
+<div class="reviews-page-inner">
+<div class="page-header">
+<div class="breadcrumb"><a href="#catalog">Главная</a><span>/</span><span class="current">Отзывы</span></div>
+<h1>Отзывы клиентов</h1>
+<p>Что говорят о нас наши покупатели</p>
+</div>
+<div class="reviews-stats-grid">
+<div class="reviews-stat-card">
+<div class="reviews-stat-number">4.8</div>
+<div class="reviews-stat-label">Средний рейтинг</div>
+</div>
+<div class="reviews-stat-card">
+<div class="reviews-stat-number">2,847</div>
+<div class="reviews-stat-label">Всего отзывов</div>
+</div>
+<div class="reviews-stat-card">
+<div class="reviews-stat-number">96%</div>
+<div class="reviews-stat-label">Рекомендуют нас</div>
+</div>
+<div class="reviews-stat-card">
+<div class="reviews-stat-number">10K+</div>
+<div class="reviews-stat-label">Довольных клиентов</div>
+</div>
+</div>
+<div class="reviews-filter">
+<button class="reviews-filter-btn active" onclick="filterReviews(this, 'all')">Все отзывы</button>
+<button class="reviews-filter-btn" onclick="filterReviews(this, '5')">5 звёзд</button>
+<button class="reviews-filter-btn" onclick="filterReviews(this, '4')">4 звезды</button>
+<button class="reviews-filter-btn" onclick="filterReviews(this, '3')">3 звезды</button>
+</div>
+<div id="reviewsContent"></div>
+</div>
+</div>
+</div>
+<!-- CONTACTS PAGE -->
+<div class="page" id="page-contacts">
+<div class="contacts-page">
+<div class="contacts-page-inner">
+<div class="page-header">
+<div class="breadcrumb"><a href="#catalog">Главная</a><span>/</span><span class="current">Контакты</span></div>
+<h1>Свяжитесь с нами</h1>
+<p>Мы всегда рады помочь вам с выбором мебели и ответить на любые вопросы</p>
+</div>
+<div class="contacts-grid">
+<div class="contacts-info">
+<div class="contact-card">
+<div class="contact-card-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+</div>
+<div class="contact-card-content">
+<h3>Наш адрес</h3>
+<p>г. Хабаровск, ул. Гайдара, 2</p>
+</div>
+</div>
+<div class="contact-card">
+<div class="contact-card-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+</div>
+<div class="contact-card-content">
+<h3>Телефоны</h3>
+<p>+7 (4212) 00-00-00 — основной<br>+7 (4212) 00-00-01 — отдел продаж</p>
+</div>
+</div>
+<div class="contact-card">
+<div class="contact-card-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+</div>
+<div class="contact-card-content">
+<h3>Email</h3>
+<p><a href="mailto:info@designer.ru">info@designer.ru</a> — общие вопросы<br><a href="mailto:support@designer.ru">support@designer.ru</a> — поддержка</p>
+</div>
+</div>
+<div class="contact-card">
+<div class="contact-card-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+</div>
+<div class="contact-card-content">
+<h3>Режим работы</h3>
+<p>Пн-Пт: 08:00 — 22:00<br>Сб-Вс: 10:00 — 20:00</p>
+</div>
+</div>
+</div>
+<div class="contact-form-section">
+<h3>Напишите нам</h3>
+<p>Заполните форму и мы свяжемся с вами в течение часа</p>
+<form onsubmit="handleContactForm(event)">
+<div class="form-row">
+<div class="form-group">
+<label class="form-label">Ваше имя *</label>
+<input type="text" class="form-input" placeholder="Введите имя" required id="contactName">
+</div>
+<div class="form-group">
+<label class="form-label">Телефон *</label>
+<div class="phone-input-wrapper">
+<span class="phone-prefix">+7</span>
+<input type="tel" class="form-input phone-input" placeholder="(999) 123-45-67" maxlength="18" id="contactPhone" required>
+</div>
+</div>
+</div>
+<div class="form-group">
+<label class="form-label">Email *</label>
+<input type="email" class="form-input" placeholder="your@email.com" required id="contactEmail">
+</div>
+<div class="form-group">
+<label class="form-label">Тема обращения</label>
+<select class="form-input" id="contactSubject">
+<option value="">Выберите тему</option>
+<option value="order">Вопрос по заказу</option>
+<option value="delivery">Доставка и сборка</option>
+<option value="return">Возврат и обмен</option>
+<option value="consult">Консультация дизайнера</option>
+<option value="wholesale">Оптовые закупки</option>
+<option value="other">Другое</option>
+</select>
+</div>
+<div class="form-group">
+<label class="form-label">Сообщение *</label>
+<textarea class="form-textarea" placeholder="Опишите ваш вопрос или предложение..." required id="contactMessage"></textarea>
+</div>
+<button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+Отправить сообщение
+</button>
+</form>
+</div>
+</div>
+<div class="contacts-map">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1647.6858671767718!2d135.07447947875502!3d48.484121289905396!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5efaea1eac883ab5%3A0x6be556d862b13c5e!2z0YPQuy4g0JPQsNC50LTQsNGA0LAsIDIsINCl0LDQsdCw0YDQvtCy0YHQuiwg0KXQsNCx0LDRgNC-0LLRgdC60LjQuSDQutGA0LDQuSwgNjgwMDAw!5e1!3m2!1sru!2sru!4v1777439734121!5m2!1sru!2sru" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<footer class="footer" id="site-footer">
+<div class="footer-inner">
+<div class="footer-grid">
+<div class="footer-brand">
+<a href="#catalog" class="logo">
+<img src="LOGO.png" alt="DESIGNER" style="height: 65px;">
+<span class="logo-text">DESIGNER</span>
+</a>
+<p>Магазин дизайнерской мебели. Создаём уют и стиль в вашем доме с 2026 года.</p>
+<div class="footer-socials">
+<a href="#" class="social-link"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+<a href="#" class="social-link"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+<a href="#" class="social-link"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg></a>
+<a href="#" class="social-link"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+</div>
+</div>
+<div class="footer-col">
+<h4>Каталог</h4>
+<a href="#catalog" onclick="filterByCategory('sofas'); return false;">Диваны</a>
+<a href="#catalog" onclick="filterByCategory('tables'); return false;">Столы</a>
+<a href="#catalog" onclick="filterByCategory('chairs'); return false;">Кресла</a>
+<a href="#catalog" onclick="filterByCategory('dining-chairs'); return false;">Стулья</a>
+<a href="#catalog" onclick="filterByCategory('beds'); return false;">Кровати</a>
+<a href="#catalog" onclick="filterByCategory('shelving'); return false;">Стеллажи</a>
+<a href="#catalog" onclick="filterByCategory('wardrobes'); return false;">Шкафы</a>
+<a href="#catalog" onclick="filterByCategory('lighting'); return false;">Освещение</a>
+</div>
+<div class="footer-col">
+<h4>Информация</h4>
+<a href="#info" onclick="scrollToSection('about-company')">О компании</a>
+<a href="#info" onclick="scrollToSection('delivery-payment')">Доставка и оплата</a>
+<a href="#info" onclick="scrollToSection('return-exchange')">Возврат и обмен</a>
+<a href="#info" onclick="scrollToSection('warranty')">Гарантия</a>
+</div>
+<div class="footer-col">
+<h4>Контакты</h4>
+<a>+7 (4212) 00-00-00</a>
+<a>info@designer.ru</a>
+<a>Хабаровск, ул. Гайдара, 2</a>
+<a>Пн-Пт: 08:00 — 22:00</a>
+<a>Сб-Вс: 10:00 — 20:00</a>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 DESIGNER. Все права защищены.</p>
+</div>
+</div>
+</footer>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+<script src="script.js"></script>
+</body>
+</html>
